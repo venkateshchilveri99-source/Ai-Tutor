@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>CodeTutor AI — Understand Code Easily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">&lt;/&gt;</span><span>CodeTutor<span class="brand-ai"> AI</span></span></a>
+      <button class="new-btn" id="newBtn">＋ <span>New explanation</span></button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-tab="explainer">◫ <span>Code explainer</span></button>
+      <button class="nav-item" data-tab="history">◷ <span>Recent explanations</span></button>
+      <div class="side-bottom">
+        <div class="side-label">YOUR LEARNING</div>
+        <div class="tip-card"><span class="tip-spark">✦</span><strong>Learn by understanding</strong><p>Ask questions, explore examples and build your programming confidence.</p></div>
+        <button class="settings-btn" id="settingsBtn">⚙ <span>AI settings</span></button>
+      </div>
+      <div class="sidebar-foot">Made for curious minds <span>✦</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="crumbName">Code explainer</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Your learning space</span><button class="icon-btn" id="topSettings" title="AI settings">⚙</button></div>
+      </header>
+
+      <section class="content" id="explainerView">
+        <div class="hero">
+          <div class="eyebrow"><span>✦</span> YOUR PERSONAL PROGRAMMING TEACHER</div>
+          <h1>Understand code.<br><span>One line at a time.</span></h1>
+          <p class="hero-sub">Paste any code. Get a clear, beginner-friendly explanation, a deeper technical breakdown, and learn at your own pace.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel editor-panel">
+            <div class="panel-head">
+              <div><span class="step">01</span><strong>Your code</strong></div>
+              <div class="editor-tools">
+                <select id="languageSelect" aria-label="Programming language">
+                  <option value="auto">Auto detect</option><option>C++</option><option>C</option><option>Python</option><option>Java</option><option>JavaScript</option><option>HTML</option><option>CSS</option><option>PHP</option><option>SQL</option><option>C#</option><option>Other</option>
+                </select>
+                <button class="small-btn" id="clearBtn">Clear</button>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <textarea id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Paste your code here" placeholder="// Paste your code here...
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << &quot;Hello, world!&quot;;
+    return 0;
+}"></textarea>
+            </div>
+            <div class="editor-foot"><span>⌘ / Ctrl + Enter to explain</span><span id="charCount">0 characters</span></div>
+            <div class="action-row">
+              <button class="primary-btn" id="explainBtn"><span>✦</span> Explain my code <span class="arrow">→</span></button>
+              <button class="sample-btn" id="sampleBtn">Try sample code</button>
+            </div>
+            <div class="privacy-note">Your code stays in this browser unless you send it to your configured AI provider.</div>
+          </section>
+
+          <section class="panel result-panel">
+            <div class="panel-head result-head">
+              <div><span class="step">02</span><strong>AI explanation</strong></div>
+              <select id="outputLanguage" aria-label="Explanation language">
+                <option>English</option><option>Hindi</option><option>Marathi</option><option>Telugu</option><option>Spanish</option><option>French</option><option>German</option><option>English + Hindi</option><option>English + Marathi</option>
+              </select>
+            </div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-illustration"><span class="bracket">{ }</span><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+              <h3>Your explanation will appear here</h3>
+              <p>Add code on the left and click <b>Explain my code</b> to get started.</p>
+              <div class="empty-chips"><span>Line by line</span><span>Simple + detailed</span><span>Output & dry run</span></div>
+            </div>
+            <div id="results" class="results hidden">
+              <div class="result-toolbar"><span class="result-tag">✦ EXPLANATION</span><button class="small-btn" id="copyResultBtn">Copy result</button></div>
+              <div id="resultContent"></div>
+            </div>
+          </section>
+        </div>
+        <div class="below-grid">
+          <div class="feature-mini"><span class="mini-icon">⌁</span><div><b>Understand every line</b><p>Simple meaning plus technical detail.</p></div></div>
+          <div class="feature-mini"><span class="mini-icon">▶</span><div><b>See the logic</b><p>Dry run and expected output.</p></div></div>
+          <div class="feature-mini"><span class="mini-icon">✧</span><div><b>Prepare for exams</b><p>Key terms and viva questions.</p></div></div>
+        </div>
+      </section>
+
+      <section class="content hidden" id="historyView">
+        <div class="page-heading"><div class="eyebrow">YOUR WORKSPACE</div><h2>Recent explanations</h2><p>Revisit code you have explored in this browser.</p></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+      <footer class="footer">CodeTutor AI <span>•</span> Learn a little. Understand a lot.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="eyebrow">CONFIGURATION</span><h2>AI settings</h2></div><button class="icon-btn" id="closeSettings">✕</button></div>
+      <p class="modal-copy">Connect a Gemini-compatible API to generate real AI explanations. Your key is stored only in this browser's local storage.</p>
+      <label for="apiKey">Gemini API key</label>
+      <input id="apiKey" type="password" placeholder="Paste your API key" autocomplete="off">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gemini-2.0-flash">Gemini 2.0 Flash</option></select>
+      <div class="warning"><b>Security note:</b> A key placed in a browser app can be inspected by anyone using the site. For a public/production website, connect through a backend server and keep the key there.</div>
+      <div class="modal-actions"><button class="sample-btn" id="removeKeyBtn">Remove key</button><button class="primary-btn" id="saveSettings">Save settings</button></div>
+      <p class="settings-status" id="settingsStatus"></p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
